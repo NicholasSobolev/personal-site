@@ -41,7 +41,10 @@ const resources = {
       projectsLinkWriteup: 'Writeup',
       projectOneTitle: 'Bloomit',
       projectOneDescription:
-        'Transforms GitHub activty into a growing fractal tree. Inspired by the popular app Forest, it uses p5.js to render commits as branching growth, turning development activity into a living visual record of consistency and progress.',
+        'Transforms GitHub activity into a growing fractal tree. Inspired by the popular app Forest, it uses p5.js to render commits as branching growth, turning development activity into a living visual record of consistency and progress.',
+      projectChip8Title: 'Chip-8 Emulator',
+      projectChip8Description:
+        'Runs classic CHIP‑8 games by emulating the original virtual machine. It interprets CHIP‑8 instructions (CPU), manages memory/registers and timers, and provides the simple display + keypad input needed to play ROMs.',
       projectTwoTitle: 'Editorial Portfolio Surface',
       projectTwoDescription:
         'A typography-first React surface for presenting writing and experiments with calm motion and flexible content slots.',
@@ -87,6 +90,9 @@ const resources = {
       projectOneTitle: 'Bloomit',
       projectOneDescription:
         '一个激励型可视化工具，可将 GitHub 提交历史转化为不断生长的分形树。灵感来自 Forest 的专注理念，使用 p5.js 将提交渲染为分支生长，把开发活动变成关于持续性与进步的动态可视记录。',
+      projectChip8Title: 'Chip-8 模拟器',
+      projectChip8Description:
+        '通过模拟原始虚拟机来运行经典 CHIP-8 游戏。它会解释 CHIP-8 指令（CPU），管理内存/寄存器与计时器，并提供游玩 ROM 所需的简单显示与键盘输入。',
       projectTwoTitle: '编辑感作品展示界面',
       projectTwoDescription:
         '一个以排版为核心的 React 展示层，用克制动效与灵活内容结构呈现文章和实验。',
@@ -139,6 +145,9 @@ const resources = {
       projectOneTitle: 'Bloomit',
       projectOneDescription:
         'Мотивационный инструмент визуализации, который превращает историю коммитов GitHub в растущее фрактальное дерево. Вдохновленный идеей фокуса из Forest, он использует p5.js, чтобы отображать коммиты как ветвящееся развитие и превращать активность разработки в живую визуальную запись последовательности и прогресса.',
+      projectChip8Title: 'Эмулятор Chip-8',
+      projectChip8Description:
+        'Запускает классические игры CHIP-8 через эмуляцию исходной виртуальной машины. Интерпретирует инструкции CHIP-8 (CPU), управляет памятью/регистрами и таймерами, а также дает простой дисплей и ввод с клавиатуры для запуска ROM.',
       projectTwoTitle: 'Редакционный портфельный слой',
       projectTwoDescription:
         'Типографически выверенная React-поверхность для публикации заметок и экспериментов со спокойной анимацией.',

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './App.css'
 import almondBlossoms from './assets/almond-blossoms.jpg'
@@ -14,6 +14,8 @@ import youtubeLogo from './assets/youtube-168-svgrepo-com.svg'
 import arrowRightDown from './assets/arrow-right-down-svgrepo-com.svg'
 import arrowRightUp from './assets/arrow-right-up-svgrepo-com.svg'
 import bloomitPreview from './assets/bloomit.mkv'
+import ibmPreview from './assets/ibm.mp4'
+import spaceInvadersPreview from './assets/spaceinvaders.mp4'
 import BlogCard from './components/BlogCard'
 
 type AppLanguage = 'en' | 'zh' | 'ru'
@@ -63,6 +65,7 @@ function App() {
   const [showCopiedToast, setShowCopiedToast] = useState(false)
   const [isRevealingPost, setIsRevealingPost] = useState(false)
   const [activePost, setActivePost] = useState(() => window.location.pathname === BLOG_POST_PATH)
+  const [projectPreviewFrame, setProjectPreviewFrame] = useState(0)
   const pageStackRef = useRef<HTMLElement | null>(null)
   const revealTimeoutRef = useRef<number | null>(null)
   const toastTimeoutRef = useRef<number | null>(null)
@@ -76,11 +79,17 @@ function App() {
     }
   }, [i18n])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const stack = pageStackRef.current
     if (!stack) {
       return
     }
+
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+
+    window.scrollTo(0, 0)
 
     const scrollToCurrentPath = (behavior: ScrollBehavior) => {
       const sectionIndex = getSectionIndexForPath(window.location.pathname)
@@ -88,7 +97,10 @@ function App() {
       stack.scrollTo({ top, behavior })
     }
 
+    const previousInlineScrollBehavior = stack.style.scrollBehavior
+    stack.style.scrollBehavior = 'auto'
     scrollToCurrentPath('auto')
+    stack.style.scrollBehavior = previousInlineScrollBehavior
 
     const handlePopState = () => {
       setActivePost(window.location.pathname === BLOG_POST_PATH)
@@ -248,8 +260,19 @@ function App() {
     {
       title: t('projectOneTitle'),
       description: t('projectOneDescription'),
-      tags: ['TypeScript', 'Agents', 'Local Tools'],
-      previewVideoSrc: bloomitPreview,
+      tags: ['TypeScript', 'Flask', 'p5.js'],
+      previewVideoSources: [bloomitPreview],
+      previewStartOffsetSeconds: 25,
+      links: [
+        { label: t('projectsLinkGithub'), href: 'https://github.com/NicholasSobolev' },
+      ],
+    },
+    {
+      title: t('projectChip8Title'),
+      description: t('projectChip8Description'),
+      tags: ['C++', 'CMake'],
+      previewVideoSources: [ibmPreview, spaceInvadersPreview],
+      previewStartOffsetSeconds: 4,
       links: [
         { label: t('projectsLinkGithub'), href: 'https://github.com/NicholasSobolev' },
       ],
@@ -273,7 +296,7 @@ function App() {
             <h1 className="nameplate instrument-serif-regular">{t('blog')}</h1>
             <p className="bioplate blog-intro instrument-serif-regular">{t('blogIntro')}</p>
             <BlogCard
-              title="Welcome"
+              title={t('blogPostTitle')}
               date={t('blogPostDate')}
               excerpt=""
               href={BLOG_POST_PATH}
@@ -306,14 +329,14 @@ function App() {
                   type="button"
                   onClick={scrollToHome}
                 >
-                  Home
+                  {t('home')}
                 </button>
                 <button
                   className="blog-post-nav-link page-nav-button"
                   type="button"
                   onClick={closeBlogPost}
                 >
-                  Blog
+                  {t('blog')}
                 </button>
                 <a
                   className="blog-post-nav-link"
@@ -321,18 +344,18 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  GitHub
+                  {t('github')}
                 </a>
                 <button className="blog-post-nav-link page-nav-button" type="button" onClick={scrollToHome}>
-                  Contact
+                  {t('contact')}
                 </button>
               </nav>
             </header>
             <article className="blog-post-document instrument-serif-regular" aria-label="Blog post">
               <button className="blog-post-back page-nav-button" type="button" onClick={closeBlogPost}>
-                {'←'} Back to blog
+                {'←'} {t('blogBack')}
               </button>
-              <h1 className="blog-post-title">Welcome</h1>
+              <h1 className="blog-post-title">{t('blogPostTitle')}</h1>
               <p className="blog-post-date">{t('blogPostDate')}</p>
             </article>
           </>
@@ -438,16 +461,34 @@ function App() {
                 {featuredProjects.map((project) => (
                   <article className="project-card instrument-serif-regular" key={project.title}>
                     <div className="project-card-media" aria-hidden="true">
-                      {project.previewVideoSrc ? (
+                      {project.previewVideoSources.length > 0 ? (
+                        (() => {
+                          const sourceIndex = projectPreviewFrame % project.previewVideoSources.length
+                          const activeSource = project.previewVideoSources[sourceIndex]
+                          const src = project.previewStartOffsetSeconds
+                            ? `${activeSource}#t=${project.previewStartOffsetSeconds}`
+                            : activeSource
+
+                          return (
                         <video
                           className="project-card-video"
-                          src={`${project.previewVideoSrc}#t=10`}
+                          key={`${project.title}-${sourceIndex}`}
+                          src={src}
                           autoPlay
-                          loop
+                          loop={project.previewVideoSources.length === 1}
                           muted
                           playsInline
                           preload="metadata"
+                          onEnded={
+                            project.previewVideoSources.length > 1
+                              ? () => {
+                                setProjectPreviewFrame((currentFrame) => currentFrame + 1)
+                              }
+                              : undefined
+                          }
                         />
+                          )
+                        })()
                       ) : (
                         <span className="project-card-media-label">{t('projectsImagePlaceholder')}</span>
                       )}
