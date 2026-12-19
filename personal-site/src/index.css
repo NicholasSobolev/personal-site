@@ -33,29 +33,53 @@
   box-sizing: border-box;
 }
 
-body, h1, h2, h3, p, ul {
+body, h1, h2, h3, p, ul, figure {
   margin: 0;
 }
 
-body::before {
-  content: '';
+.painting {
   position: fixed;
   inset: -1px auto -1px 0;
   /* Fit the painting into the gutter beside the centered page. */
   width: clamp(12px, 50% - 25rem, 60px);
+}
+
+.painting::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: url('./assets/almond-blossoms.jpg') 54.5% center / cover no-repeat;
+}
+
+.painting figcaption {
+  position: absolute;
+  bottom: 1.25rem;
+  left: calc(100% + 0.5rem);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  /* Run down the edge of the painting, clear of the page content. */
+  writing-mode: vertical-rl;
+  opacity: 0;
+  transition: opacity 0.25s;
   pointer-events: none;
 }
 
-:root[data-theme='dark'] body::before {
+.painting:hover figcaption {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .painting::before {
   background-color: var(--accent);
   background-blend-mode: hard-light;
   filter: contrast(1.3) brightness(0.5) saturate(0.85);
 }
 
 @media (max-width: 700px), (max-width: 960px) and (pointer: coarse) {
-  body::before {
-    content: none;
+  .painting {
+    display: none;
   }
 }
 
@@ -125,7 +149,7 @@ button {
 .page {
   width: min(46rem, 100% - 3rem);
   margin-inline: auto;
-  padding-block: clamp(3rem, 7vh, 4.5rem) 1.5rem;
+  padding-block: clamp(2.75rem, 5vh, 3.25rem) 1rem;
 }
 
 .subtitle {
@@ -141,12 +165,12 @@ button {
 }
 
 section > .translation {
-  margin-top: 1rem;
+  margin-top: 0.6rem;
   text-wrap: pretty;
 }
 
 .intro > .translation {
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
 }
 
 .translation {
@@ -165,12 +189,12 @@ section > .translation {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem 1.15rem;
-  margin-top: 1rem;
+  margin-top: 0.6rem;
   font-size: 0.93rem;
 }
 
 main > * + section {
-  margin-top: 2.7rem;
+  margin-top: 1.75rem;
 }
 
 main > section h2 {
@@ -193,15 +217,15 @@ main > section h2::after {
 }
 
 .featured-video {
-  padding-top: 0.75rem;
+  padding-top: 0.6rem;
 }
 
 .projects li {
-  padding-top: 1.5rem;
+  padding-top: 1rem;
 }
 
 .projects li:not(:last-child) {
-  padding-bottom: 1.5rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -215,12 +239,12 @@ h3 .link:hover {
 }
 
 .projects p, .featured-video p {
-  margin-top: 0.55rem;
+  margin-top: 0.35rem;
   text-wrap: pretty;
 }
 
 :is(.projects, .featured-video) .tech {
-  margin-top: 0.85rem;
+  margin-top: 0.5rem;
   font: 0.8rem/1.5 var(--mono);
 }
 
@@ -251,7 +275,9 @@ h3 .link:hover {
 
 footer {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
   padding-top: 1.1rem;
 }
 
@@ -281,6 +307,7 @@ footer, .theme-toggle {
 
 .languages {
   display: flex;
+  margin-left: auto;
   gap: 1rem;
 }
 
@@ -300,17 +327,17 @@ footer, .theme-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   line-height: 1.35;
 }
 
 .overview + section {
-  margin-top: 1.85rem;
+  margin-top: 1.4rem;
 }
 
 .overview h2 {
   font-size: 1.55rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
 .posts {

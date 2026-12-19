@@ -4,8 +4,11 @@ import Link from './components/Link'
 import { languages, setLanguage } from './i18n'
 import BlogPost from './pages/BlogPost'
 import Home from './pages/Home'
-import { posts } from './posts'
+import { formatDate, posts } from './posts'
 import { usePath } from './router'
+
+// Set at build time in vite.config.ts.
+declare const __LAST_UPDATED__: string
 
 const SITE_NAME = 'Nicholas Sobolev'
 
@@ -46,6 +49,10 @@ function App() {
 
   return (
     <div className="page">
+      <figure className="painting">
+        <figcaption>{t('painting')}</figcaption>
+      </figure>
+
       <ThemeToggle />
 
       {!isHome && (
@@ -63,6 +70,12 @@ function App() {
       </main>
 
       <footer>
+        {__LAST_UPDATED__ && (
+          <p>
+            {t('lastUpdated')}:{' '}
+            <time dateTime={__LAST_UPDATED__}>{formatDate(__LAST_UPDATED__, i18n.language)}</time>
+          </p>
+        )}
         <ul className="languages" aria-label={t('language')}>
           {languages.map(({ code, label }) => (
             <li key={code}>
